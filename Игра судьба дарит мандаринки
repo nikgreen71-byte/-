@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мандарин судьбы</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      color: #382414;
+      background: linear-gradient(160deg, #fff4d6, #ffd28a);
+    }
+
+    .game {
+      width: min(100%, 460px);
+      padding: 28px 22px;
+      text-align: center;
+      background: #fffaf0;
+      border: 2px solid #f1a23b;
+      border-radius: 24px;
+      box-shadow: 0 12px 35px #8b4d2230;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      color: #b94f12;
+    }
+
+    .description {
+      line-height: 1.5;
+    }
+
+    .mandarins {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 26px 0;
+    }
+
+    .mandarin {
+      width: 88px;
+      height: 88px;
+      border: 0;
+      border-radius: 50%;
+      background: #ff9d19;
+      font-size: 48px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+      box-shadow: inset -7px -8px 0 #dc7412;
+    }
+
+    .mandarin:hover:not(:disabled) {
+      transform: translateY(-6px) rotate(-8deg);
+    }
+
+    .mandarin:disabled {
+      cursor: default;
+    }
+
+    .mandarin.chosen {
+      background: #ffd56c;
+      transform: scale(1.12);
+    }
+
+    #message {
+      min-height: 54px;
+      margin: 18px 0;
+      line-height: 1.5;
+      font-size: 18px;
+    }
+
+    #restart {
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 12px;
+      color: white;
+      background: #b94f12;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #restart:hover {
+      background: #943d0d;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="game">
+    <h1>🍊 Мандарин судьбы</h1>
+    <p class="description">
+      Загадай желание и выбери мандарин.<br>
+      Посмотрим, какое послание ждёт тебя!
+    </p>
+
+    <div class="mandarins" aria-label="Выбери мандарин">
+      <button class="mandarin" aria-label="Первый мандарин">🍊</button>
+      <button class="mandarin" aria-label="Второй мандарин">🍊</button>
+      <button class="mandarin" aria-label="Третий мандарин">🍊</button>
+    </div>
+
+    <p id="message" aria-live="polite">Выбери один из трёх мандаринов.</p>
+    <button id="restart" hidden>Попробовать ещё раз</button>
+  </main>
+
+  <script>
+    const fortunes = [
+      "Впереди ждёт тёплая встреча. Не забудь написать тому, по кому скучаешь.",
+      "Маленькая радость сегодня окажется началом чего-то хорошего.",
+      "Пора поделиться теплом — и оно обязательно вернётся.",
+      "Скоро появится повод собраться за одним столом.",
+      "Твоё желание уже в пути. А пока устрой себе уютный вечер.",
+      "Даже после долгой метели в доме загорается свет."
+    ];
+
+    const mandarins = document.querySelectorAll(".mandarin");
+    const message = document.querySelector("#message");
+    const restartButton = document.querySelector("#restart");
+
+    function chooseMandarin(event) {
+      const fortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+
+      event.currentTarget.classList.add("chosen");
+      message.textContent = fortune;
+
+      mandarins.forEach((button) => {
+        button.disabled = true;
+      });
+
+      restartButton.hidden = false;
+    }
+
+    function restartGame() {
+      message.textContent = "Выбери один из трёх мандаринов.";
+      restartButton.hidden = true;
+
+      mandarins.forEach((button) => {
+        button.disabled = false;
+        button.classList.remove("chosen");
+      });
+    }
+
+    mandarins.forEach((button) => {
+      button.addEventListener("click", chooseMandarin);
+    });
+
+    restartButton.addEventListener("click", restartGame);
+  </script>
+</body>
+</html>
